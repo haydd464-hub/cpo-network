@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b2419">
+<meta name="description" content="CPO 指数成分股内部网络结构：按月度截面呈现 Katz 中心性排名、生成树边与保留边。">
+<title>CPO指数网络结构 · 月度截面档案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b2419'/%3E%3Cg fill='none' stroke='%23e2c087' stroke-width='1.4'%3E%3Cpath d='M8 20l7-9 9 5M8 20l10 6 6-10M15 11l9 5'/%3E%3C/g%3E%3Cg fill='%23e2c087'%3E%3Ccircle cx='8' cy='20' r='2'/%3E%3Ccircle cx='15' cy='11' r='2'/%3E%3Ccircle cx='24' cy='16' r='2'/%3E%3Ccircle cx='18' cy='26' r='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#networkSection">跳到网络图谱</a>
+
+<header class="mast">
+  <div class="wrap mast-inner">
+    <div class="brand">
+      <span class="book-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="6" cy="16" r="2.2"/><circle cx="12" cy="7" r="2.2"/>
+          <circle cx="18" cy="14" r="2.2"/><circle cx="13" cy="18" r="2.2"/>
+          <path d="M7.6 14.3l3-5.2M13.8 8.2l3.2 3.9M7.9 16.3l3.4 1.2M15.2 16.1l-1.4 1.2"/>
+        </svg>
+      </span>
+      <strong>网络档案</strong>
+      <i aria-hidden="true"></i>
+      <span class="mast-sub">CPO 指数 · 月度截面</span>
+    </div>
+    <div class="mast-meta"><span id="mastCount">24</span> 期截面 <span class="dot">·</span> 数据截至 <span id="mastLatest">—</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice">
+      <g class="hero-net">
+        <path d="M108 372L216 250L332 322L438 198L566 268L676 160L812 232"/>
+        <path d="M108 372L240 436L438 198M216 250L332 322L408 420L566 268M332 322L408 420M438 198L500 118L676 160M566 268L676 160L744 358L812 232M408 420L560 470L744 358M500 118L620 84L676 160M240 436L560 470"/>
+      </g>
+      <g class="hero-dots">
+        <circle cx="108" cy="372" r="5"/><circle cx="216" cy="250" r="4"/><circle cx="332" cy="322" r="4.5"/>
+        <circle cx="438" cy="198" r="6"/><circle cx="566" cy="268" r="4"/><circle cx="676" cy="160" r="5"/>
+        <circle cx="812" cy="232" r="4"/><circle cx="240" cy="436" r="4"/><circle cx="408" cy="420" r="4.5"/>
+        <circle cx="500" cy="118" r="4"/><circle cx="744" cy="358" r="5"/><circle cx="560" cy="470" r="4"/>
+        <circle cx="620" cy="84" r="3"/>
+      </g>
+      <g class="hero-rings">
+        <circle cx="676" cy="160" r="54"/><circle cx="676" cy="160" r="92"/>
+        <circle cx="438" cy="198" r="38"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <p class="hero-label"><i aria-hidden="true"></i> CPO 成分股 · 内部关系图谱 · 月度档案</p>
+    <h1>CPO指数网络结构<span>Katz</span></h1>
+    <p class="hero-sub">一张关系网，二十四次月度显影</p>
+    <p class="intro">以 Katz 中心性为线索，把 CPO 主题内部的相关性网络拆成月度截面：谁在网络中央，谁在边缘，哪一条边把结构撑住。</p>
+
+    <div class="date-console" role="group" aria-labelledby="dateConsoleLabel">
+      <div class="date-console-head">
+        <span id="dateConsoleLabel">截面日</span>
+        <small id="dateMeta">—</small>
+      </div>
+      <div class="date-controls">
+        <button class="date-step" id="prevDate" type="button" aria-label="上一个截面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <label class="select-wrap">
+          <span class="visually-hidden">选择截面日</span>
+          <select id="dateSelect"></select>
+          <svg class="select-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </label>
+        <button class="date-step" id="nextDate" type="button" aria-label="下一个截面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="date-hint"><span id="dateHint">月度截面，共 24 期</span><span class="hint-dot" aria-hidden="true"></span><span>数据源：CPO内部Katz名次.xlsx</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="metrics" aria-live="polite">
+  <div class="wrap metric-grid">
+    <div class="metric">
+      <div class="metric-label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="8" r="2.4"/><circle cx="17" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/><path d="M9 9.4l1.7 5M14.8 8.8l-1.6 5.4M9.2 7.6l5.4-.4"/></svg>成分股</div>
+      <div class="metric-value"><span id="mNodes">—</span><small>只</small></div>
+      <div class="metric-note" id="mNodesNote">当期网络中的节点</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 18L9 6l5 9 6-8"/><circle cx="4" cy="18" r="1.7"/><circle cx="9" cy="6" r="1.7"/><circle cx="14" cy="15" r="1.7"/><circle cx="20" cy="7" r="1.7"/></svg>保留边</div>
+      <div class="metric-value"><span id="mEdges">—</span><small>条</small></div>
+      <div class="metric-note" id="mEdgesNote">近邻关系保留的连线</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 9l7-6 7 6M7 15l5-4 5 4"/></svg>生成树边</div>
+      <div class="metric-value"><span id="mTree">—</span><small>条</small></div>
+      <div class="metric-note" id="mTreeNote">撑起网络骨架的边</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M13 15V7M18 15v-7"/></svg>平均边权</div>
+      <div class="metric-value"><span id="mWeight">—</span></div>
+      <div class="metric-note" id="mWeightNote">当期保留边的平均权重</div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="graph-section" id="networkSection">
+    <div class="section-heading">
+      <div>
+        <p class="overline"><i aria-hidden="true"></i> 网络图谱 · 月度截面</p>
+        <h2>关系如何连成一张网</h2>
+      </div>
+      <span class="context-tag" id="graphContext">—</span>
+    </div>
+
+    <div class="graph-card">
+      <div class="graph-toolbar">
+        <div class="legend" aria-label="图例">
+          <span class="legend-item"><i class="lg-dot lg-top"></i>Katz 前五</span>
+          <span class="legend-item"><i class="lg-dot lg-other"></i>其他成分股</span>
+          <span class="legend-item"><i class="lg-line lg-tree"></i>生成树边</span>
+          <span class="legend-item"><i class="lg-line lg-edge"></i>保留边</span>
+        </div>
+        <div class="graph-actions">
+          <label class="switch">
+            <input type="checkbox" id="treeOnly">
+            <span class="switch-track" aria-hidden="true"><span></span></span>
+            <span>仅看生成树</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="weightToggle" checked>
+            <span class="switch-track" aria-hidden="true"><span></span></span>
+            <span>显示边权</span>
+          </label>
+          <button class="quiet-button" id="relayout" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 6.3M20 5v6h-6"/></svg>
+            重排
+          </button>
+        </div>
+      </div>
+
+      <div class="graph-canvas" id="graphCanvas">
+        <svg id="network" role="img" aria-labelledby="graphTitle graphDesc" viewBox="0 0 1200 660">
+          <title id="graphTitle">CPO 指数网络结构图</title>
+          <desc id="graphDesc">节点为 CPO 成分股，连线为月度保留边，深色线为生成树边。</desc>
+          <g id="edgeLayer"></g>
+          <g id="weightLayer"></g>
+          <g id="nodeLayer"></g>
+        </svg>
+        <div class="graph-stamp" aria-hidden="true"><span>截面</span><b id="stampDate">—</b></div>
+        <div class="graph-tip" id="graphTip" hidden></div>
+      </div>
+
+      <div class="graph-foot">
+        <span id="graphFootStats">—</span>
+        <span class="foot-hint"><span class="desktop-only">悬停节点看邻接关系 · 悬停连线看边权与相关系数</span><span class="mobile-only">左右滑动查看完整网络 · 点按节点查看详情</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section" id="detailSection">
+    <div class="section-heading">
+      <div>
+        <p class="overline"><i aria-hidden="true"></i> 排名明细 · 前五席位</p>
+        <h2>这一期，谁站在网络中央</h2>
+      </div>
+      <span class="context-tag">按 Katz 中心性排序 · 当期截面</span>
+    </div>
+
+    <div class="detail-grid">
+      <div class="table-card">
+        <table class="rank-table">
+          <caption class="visually-hidden">当期 Katz 中心性前五名明细</caption>
+          <thead>
+            <tr><th scope="col" class="th-rank">名次</th><th scope="col">简称 / 代码</th><th scope="col" class="th-katz">Katz</th><th scope="col" class="th-num">直接邻居数</th></tr>
+          </thead>
+          <tbody id="top5Body"></tbody>
+        </table>
+        <div class="table-note" id="tableNote">—</div>
+      </div>
+
+      <aside class="side-card" aria-label="当期读数">
+        <div class="side-top"><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg></span><span class="overline">本期读数</span></div>
+        <h3 id="sideTitle">—</h3>
+        <p class="side-kicker" id="sideKicker">—</p>
+        <dl class="side-stats">
+          <div><dt>前五 Katz 合计</dt><dd id="sideKatzSum">—</dd></div>
+          <div><dt>前五平均邻居</dt><dd id="sideNeighborAvg">—</dd></div>
+          <div><dt>榜首驻留</dt><dd id="sideStreak">—</dd></div>
+        </dl>
+        <p class="side-foot" id="sideFoot">—</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="notes-section" aria-label="读图说明">
+    <div class="note-card">
+      <span class="note-index">01</span>
+      <h3>节点与颜色</h3>
+      <p>每个圆点是一只 CPO 成分股。酒红色为当期 Katz 中心性前五，其余为网络中的其他成分股；悬停可以查看代码与邻接关系。</p>
+    </div>
+    <div class="note-card">
+      <span class="note-index">02</span>
+      <h3>两种边</h3>
+      <p>浅色细线是当期保留下来的近邻边；深色实线是生成树边，它们共同撑起整张网络的骨架，并标注边权数值。</p>
+    </div>
+    <div class="note-card">
+      <span class="note-index">03</span>
+      <h3>边权与连线</h3>
+      <p>边权由收益相关系数换算而来。连线越粗，边权越大；数值保留三位小数，悬停连线可查看完整精度与类型。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <strong>CPO 指数网络结构</strong>
+      <p>月度截面档案 · 数据来自《CPO内部Katz名次.xlsx》</p>
+    </div>
+    <p class="footer-note">网络基于成分股收益相关性构建。图中连线与排名仅作研究展示，不构成任何投资建议。</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
