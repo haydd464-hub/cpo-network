@@ -1,5 +1,7 @@
 # CPO指数网络结构
 
+在线访问：https://haydd464-hub.github.io/cpo-network/
+
 将《CPO内部Katz名次.xlsx》中的月度截面数据，做成一张可交互的网络图谱与排名档案。页面无需后端，直接用浏览器打开即可。
 
 ## 快速开始
